@@ -1,0 +1,152 @@
+[
+  {
+    "id": "B-N01",
+    "category": "numeric",
+    "title": "Súboj trojok",
+    "instruction": "Presuň jednu zápalku v jednej číslici tak, aby platila nerovnosť. Znak < ponechaj.",
+    "hint": "Skús zmenšiť ľavú trojku alebo zväčšiť pravú.",
+    "moves": 1,
+    "slots": [
+      {
+        "id": "la",
+        "x": 225,
+        "y": 170,
+        "angle": 0
+      },
+      {
+        "id": "lb",
+        "x": 265,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "lc",
+        "x": 265,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "ld",
+        "x": 225,
+        "y": 330,
+        "angle": 0
+      },
+      {
+        "id": "le",
+        "x": 185,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "lf",
+        "x": 185,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "lg",
+        "x": 225,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "ra",
+        "x": 575,
+        "y": 170,
+        "angle": 0
+      },
+      {
+        "id": "rb",
+        "x": 615,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "rc",
+        "x": 615,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "rd",
+        "x": 575,
+        "y": 330,
+        "angle": 0
+      },
+      {
+        "id": "re",
+        "x": 535,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "rf",
+        "x": 535,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "rg",
+        "x": 575,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "lt1",
+        "x": 400,
+        "y": 222,
+        "angle": 135
+      },
+      {
+        "id": "lt2",
+        "x": 400,
+        "y": 278,
+        "angle": 45
+      }
+    ],
+    "start": [
+      "la",
+      "lb",
+      "lc",
+      "ld",
+      "lg",
+      "lt1",
+      "lt2",
+      "ra",
+      "rb",
+      "rc",
+      "rd",
+      "rg"
+    ],
+    "solutions": [
+      [
+        "la",
+        "lb",
+        "ld",
+        "le",
+        "lg",
+        "lt1",
+        "lt2",
+        "ra",
+        "rb",
+        "rc",
+        "rd",
+        "rg"
+      ],
+      [
+        "la",
+        "lb",
+        "lc",
+        "ld",
+        "lg",
+        "lt1",
+        "lt2",
+        "ra",
+        "rc",
+        "rd",
+        "rf",
+        "rg"
+      ]
+    ]
+  }
+]
