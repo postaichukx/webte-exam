@@ -516,10 +516,10 @@
   {
     "id": "B-R02",
     "category": "roman",
-    "title": "Za desiatkou",
-    "instruction": "Presuň jednu zápalku v pravom čísle. Použi len I a X v bežnom rímskom zápise a zachovaj znak <.",
-    "hint": "Jednotka pred desiatkou sa odčíta. Kam ju dať, aby sa pripočítala?",
-    "moves": 1,
+    "title": "Rozpletená desiatka",
+    "instruction": "Dvoma ťahmi zmeň iba ľavé číslo, aby nerovnosť platila. Použi len rímske číslice I a X a obe zápalky.",
+    "hint": "Rozdeľ kríž na dve samostatné číslice s rovnakou hodnotou.",
+    "moves": 2,
     "slots": [
       {
         "id": "x1",
@@ -552,12 +552,6 @@
         "angle": 90
       },
       {
-        "id": "after",
-        "x": 665,
-        "y": 250,
-        "angle": 90
-      },
-      {
         "id": "a",
         "x": 600,
         "y": 250,
@@ -570,8 +564,20 @@
         "angle": 120
       },
       {
-        "id": "dash",
-        "x": 600,
+        "id": "i",
+        "x": 170,
+        "y": 250,
+        "angle": 90
+      },
+      {
+        "id": "ii",
+        "x": 230,
+        "y": 250,
+        "angle": 90
+      },
+      {
+        "id": "bar",
+        "x": 200,
         "y": 330,
         "angle": 0
       }
@@ -587,11 +593,11 @@
     ],
     "solutions": [
       [
-        "x1",
-        "x2",
+        "i",
+        "ii",
         "lt1",
         "lt2",
-        "after",
+        "before",
         "a",
         "b"
       ]
