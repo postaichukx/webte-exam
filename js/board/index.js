@@ -1,3 +1,4 @@
+import {video} from './video.js'
 import {centers, direction, nearest} from './geometry.js'
 import {draw} from './draw.js'
 
@@ -24,9 +25,10 @@ export function createBoard(root, {onChange}) {
   function render() {
     rotate.disabled = !selected || angles.length < 2 || Boolean(drag)
     confirm.hidden = !selected || Boolean(drag) || !inPlace()
-    status.textContent = locked ? 'Pole je uzamknuté.' : selected
+    const help = locked ? 'Pole je uzamknuté.' : selected
       ? angle + '° · Presuň zápalku na vyznačené miesto.'
       : 'Vyber zápalku alebo ju potiahni.'
+    if (status.textContent !== help) status.textContent = help
     draw(canvas, occupied(), selected, preview(), selected ? targets() : [], drag?.target)
   }
 
@@ -66,7 +68,9 @@ export function createBoard(root, {onChange}) {
     if (!drag.position && centers(pos, drag.start) < 7) return
     drag.position = {x: selected.x + pos.x - drag.start.x, y: selected.y + pos.y - drag.start.y}
     const inside = pos.x >= 0 && pos.x <= 800 && pos.y >= 0 && pos.y <= 500
-    drag.target = inside ? nearest(drag.position, targets(), 34, centers) : undefined
+    const aligned = slots.filter(s => direction(s.angle) === angle)
+    const closest = inside && nearest(drag.position, aligned, 34, centers)
+    drag.target = closest && !state.includes(closest.id) ? closest : undefined
     render()
   }
   function up(event) {
@@ -101,9 +105,11 @@ export function createBoard(root, {onChange}) {
   observer.observe(canvas)
   listen(window, 'resize', resize)
   resize()
+  const disposeVideo = video(root, canvas, render)
 
   return {
     load(puzzle, saved = puzzle.start) {
+      canvas.dataset.puzzle = puzzle.id
       slots = puzzle.slots.map(s => ({...s}))
       angles = [...new Set(slots.map(s => direction(s.angle)))].sort((a,b) => a-b)
       state = [...saved]
@@ -116,6 +122,7 @@ export function createBoard(root, {onChange}) {
     },
     destroy() {
       events.abort()
+      disposeVideo()
       observer.disconnect()
       cancel()
       root.replaceChildren()

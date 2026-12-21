@@ -30,3 +30,17 @@
 #board-root button:disabled { background: #ebe2d5; color: #716256; cursor: default; }
 #board-root [hidden] { display: none; }
 @media print { #board-root { display: none; } }
+#board-root .recording { border-top: 1px solid #d6c6af; }
+#board-root .record, #board-root a { background: #275b4b; }
+#board-root .record:hover:enabled, #board-root a:hover { background: #153f32; }
+#board-root .record::before, #board-root .live::before {
+  content: "";
+  display: inline-block;
+  width: .68rem;
+  height: .68rem;
+  border-radius: 50%;
+  margin-right: .4rem;
+  background: #ff9986;
+}
+#board-root .live::before { background: #be251b; }
+#board-root time { font: bold 1rem monospace; }
