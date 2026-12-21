@@ -4,13 +4,18 @@ Slovenská hra pre WEBTE1, ZS 2026/2027. Osemnásť hlavolamov tvorí tri kateg�
 
 ## Spustenie
 
-Použi spoločnú verziu oboch častí. Samostatnej vetve B chýbajú `css/board.css`, `js/board/` a `data/a.json` z vetvy A. Zo spoločného koreňa spusti
+Na vývoj použi Node.js (overené s verziou 24) a npm. V koreňovom priečinku pri prvom spustení nainštaluj závislosti a spusti Vite.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+npm ci
+npm run dev
 ```
 
-Otvor [lokálnu hru](http://127.0.0.1:8000/). Moduly a JSON vyžadujú HTTP alebo HTTPS. Hra nepotrebuje zostavenie, balíky npm ani účet.
+Pri ďalšom spustení stačí `npm run dev`. Otvor adresu z terminálu, zvyčajne [lokálnu hru](http://127.0.0.1:5173/). Server ukončíš cez Ctrl+C.
+
+V spoločnej verzii sa načítavajú lokálne súbory oboch častí. V samostatnej vetve B číta Vite pri štarte šesť súborov A z lokálneho odkazu `origin/feature/a-board` bez úpravy pracovného stromu. Pre novú verziu A spusti `git fetch origin` a reštartuj Vite. Ak odkaz chýba, potrebuješ klon s vetvou A alebo spoločný zdrojový strom.
+
+Pri vývoji sa service worker neregistruje, aby sa zobrazovali aktuálne zmeny. Pre offline kontrolu použi spoločné statické súbory na samostatnej adrese cez HTTPS alebo lokálny HTTP server. Na školskom serveri netreba Node.js ani zostavenie cez Vite.
 
 ## Ovládanie
 
@@ -45,7 +50,7 @@ Skontroluj dosiahnuteľnosť každého riešenia a vyskúšaj chybný ťah. Apli
 
 ## Overenie a rozdelenie práce
 
-V spoločnom zdrojovom strome spusti `node --test tests/a/*.mjs tests/b/*.mjs`. Samotná časť B má `node --test tests/b/*.mjs`. Voliteľný test s bežiacim serverom, balíkom Playwright pre Node, Google Chrome a Firefoxom pre Playwright spustíš cez `node tests/b/browser.cjs http://127.0.0.1:8000/`. Testy nie sú súčasťou odovzdávaného ZIP.
+V spoločnom zdrojovom strome spusti `node --test tests/a/*.mjs tests/b/*.mjs`. Pre samotnú časť B spusti `npm test`. Voliteľný test s bežiacim serverom, balíkom Playwright pre Node, Google Chrome a Firefoxom pre Playwright spustíš cez `node tests/b/browser.cjs http://127.0.0.1:5173/ --dev`. Na statickom serveri uveď jeho adresu s koncovým lomítkom a vynechaj `--dev`, aby sa overil aj offline režim. Testy nie sú súčasťou odovzdávaného ZIP.
 
 - A vytvoril [dosku a video](docs/part-a.md), [deväť úloh A](docs/puzzles-a.md), testy dosky a prípravu archívu.
 - B vytvoril [rozhranie, hernú logiku, gestá a PWA](docs/part-b.md), [deväť úloh B](docs/puzzles-b.md), integračné testy a README. Výsledky a zostávajúce kontroly sú v dokumentácii časti B.

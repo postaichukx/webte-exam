@@ -47,7 +47,7 @@ async function checkRecording(page) {
   const id = await page.innerText('#code')
   await page.click('.record')
   await page.click('[data-category=numeric]')
-  await page.locator('.recording time').filter({hasText:'0:01'}).waitFor()
+  await page.getByRole('timer').filter({hasText:'0:01'}).waitFor()
   await page.click('.stop')
   await page.click('#next')
   const link = page.locator('.recording a')
@@ -126,13 +126,18 @@ async function check(browser) {
   assert(await page.isVisible('#current'))
   assert(!await page.isVisible('canvas') && !await page.isVisible('nav'))
   await page.emulateMedia({media:'screen'})
-  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
-  await page.context().setOffline(true)
-  await page.reload()
-  await page.waitForSelector('canvas')
-  await page.click('[data-category=numeric]')
+  const dev = process.argv.includes('--dev')
+  if (dev) {
+    assert.equal(await page.evaluate(() => navigator.serviceWorker.controller), null)
+  } else {
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
+    await page.context().setOffline(true)
+    await page.reload()
+    await page.waitForSelector('canvas')
+    await page.click('[data-category=numeric]')
+  }
   assert.deepEqual(errors,[])
-  console.log(browser.version(), seen.size, 'úloh, tlač, šírky a offline OK')
+  console.log(browser.version(), seen.size, 'úloh, tlač, šírky a', dev ? 'Vite OK' : 'offline OK')
 }
 
 // Dočasný profil zdieľajú dva oddelené procesy prehliadača.

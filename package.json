@@ -1,0 +1,12 @@
+{
+  "name": "iskra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "test": "node --test tests/b/*.mjs"
+  },
+  "devDependencies": {
+    "vite": "8.4.4"
+  }
+}

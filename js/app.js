@@ -131,7 +131,7 @@ try {
   byId('loading').textContent = 'Hru sa nepodarilo spustiť. Skontroluj pripojenie a súbory hry. ' + error.message
 }
 
-if ('serviceWorker' in navigator) {
+if (!import.meta.hot && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').then(registration => {
     const worker = registration.installing
     worker?.addEventListener('statechange', () => {

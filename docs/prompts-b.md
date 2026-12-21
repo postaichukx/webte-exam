@@ -91,3 +91,7 @@ Obsah doplňujúceho promptu v skrátenej podobe bez údajov z preposlanej sprá
 > Продовжуй з поточного стану. Виконай git fetch origin, збережи роботу у feature/b-game від 1153018. Прочитай контракт, документацію, дані, код дошки, відео, CSS і тестову сторінку Agent A з origin/feature/a-board на 1b066bd. Для перевірки створи окремий integration worktree і тимчасово об’єднай обидві гілки без публікації. Не змінюй чужі файли або спільний API. Використай справжнє поле. Перевір відмінність дев’яти задач, вигляд, усі 18 задач і альтернативи, відновлення після закриття браузера, перемикання категорій, лічильник, блокування, відео після переходу, датчики, друк, PWA з підкаталогу, Chrome і Firefox та валідацію. Задокументуй використання AI, результати та обмеження. Фінальні PROMPTS.md та ZIP збирає Agent A. Публікація лише за наявності дозволу.
 
 Codex vytvoril samostatný pracovný strom, zmenil princíp B-R02, upravil viditeľnosť výsledku a ošetril opakované stlačenie aktívnej kategórie. Rozšíril automatizáciu o nový proces prehliadača, kontrolu počtu ťahov, prehratie a stiahnutie videa po prechode na ďalšiu úlohu.
+
+## Lokálny vývoj cez Vite
+
+Používateľ sa opýtal „Краще буде зробити через vue? Щоб не запускати локальний сервер пайтону“ a následne požiadal „давай тоді запуск на vite“. Codex pridal vývojový server Vite, čítanie súborov A z Git vo vetve B, oddelenie vývojového režimu od offline cache a aktualizoval návod a prehliadačové testy. Hra zostáva v čistom JavaScripte.
