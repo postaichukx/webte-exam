@@ -15,15 +15,15 @@ export function video(root, canvas, render) {
   panel.innerHTML = `
     <button type="button" class="record">Nahrať video</button>
     <button type="button" class="stop" hidden>Zastaviť</button>
-    <time hidden></time>
+    <span class="elapsed" role="timer" aria-label="Trvanie záznamu" hidden></span>
     <a hidden>Stiahnuť video</a>
     <span role="status"></span>`
   root.append(panel)
   const start = panel.querySelector('.record')
   const stop = panel.querySelector('.stop')
-  const time = panel.querySelector('time')
+  const time = panel.querySelector('.elapsed')
   const link = panel.querySelector('a')
-  const message = panel.querySelector('span')
+  const message = panel.querySelector('[role=status]')
   const type = format()
   let active, url
 

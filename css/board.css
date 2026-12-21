@@ -43,4 +43,4 @@
   background: #ff9986;
 }
 #board-root .live::before { background: #be251b; }
-#board-root time { font: bold 1rem monospace; }
+#board-root .elapsed { font: bold 1rem monospace; }

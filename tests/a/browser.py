@@ -40,6 +40,9 @@ def check(page, width):
                 rotations = (angles.index(b['angle']) - angles.index(a['angle'])) % len(angles)
                 for _ in range(rotations):
                     page.locator('.rotate').click()
+                if xy(a) == xy(b):
+                    page.locator('.confirm').click()
+                    continue
                 page.mouse.move(*xy(pick))
                 page.mouse.down()
                 page.mouse.move(*xy(dict(b, y=b['y'] + pick['y'] - a['y'])), steps=4)
@@ -104,6 +107,30 @@ def video(page):
     page.wait_for_timeout(500)
     page.locator('select').select_option(index=2)
     page.get_by_text('Stiahnuť video · A-N02').wait_for()
+
+
+def rotation_preview(page):
+    page.set_viewport_size(dict(width=320, height=700))
+    page.goto(url)
+    box = page.locator('canvas').bounding_box()
+    x = box['x'] + 250 * box['width'] / 800
+    y = box['y'] + box['height'] / 2
+    page.mouse.click(x, y)
+    page.locator('.rotate').click()
+    for offset in [4, 25]:
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x + offset, y)
+        if offset == 25:
+            page.mouse.move(x, y)
+        page.mouse.up()
+        assert page.locator('output').inner_text() == ''
+        assert page.locator('.confirm').is_visible()
+    page.locator('.confirm').click()
+    assert page.locator('output').inner_text().startswith('Ťahy 1 ·')
+    page.emulate_media(media='print')
+    assert not page.locator('canvas').is_visible()
+    page.emulate_media(media='screen')
 
 
 def contract(page):
@@ -173,6 +200,7 @@ with sync_playwright() as pw:
             check(page, width)
         video(page)
         contract(page)
+        rotation_preview(page)
         if name == 'chrome':
             touch(browser)
         browser.close()

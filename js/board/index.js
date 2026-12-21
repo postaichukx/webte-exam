@@ -17,7 +17,6 @@ export function createBoard(root, {onChange}) {
   const events = new AbortController()
   let slots = [], angles = [], state = []
   let selected, angle, drag, locked = false
-  let helpText
 
   const occupied = () => slots.filter(s => state.includes(s.id))
   const targets = () => slots.filter(s => !state.includes(s.id) && direction(s.angle) === angle)
@@ -26,11 +25,18 @@ export function createBoard(root, {onChange}) {
   function render() {
     rotate.disabled = !selected || angles.length < 2 || Boolean(drag)
     confirm.hidden = !selected || Boolean(drag) || !inPlace()
-    const help = locked ? 'Pole je uzamknuté.' : selected
-      ? angle + '° · Presuň zápalku na vyznačené miesto.'
-      : helpText || 'Vyber zápalku alebo ju potiahni.'
+    const current = occupied()
+    const free = selected ? targets() : []
+    const crossing = current.some(a => current.some(b => a !== b && centers(a, b) < .001))
+    let help = crossing ? 'Pri krížení vyber zápalku za koniec.' : 'Vyber zápalku alebo ju potiahni.'
+    if (selected) {
+      help = angle + '° · ' + (free.length
+        ? 'Presuň zápalku na vyznačené miesto.'
+        : 'Chýba voľné miesto. Otoč zápalku.')
+    }
+    if (locked) help = 'Pole je uzamknuté.'
     if (status.textContent !== help) status.textContent = help
-    draw(canvas, occupied(), selected, preview(), selected ? targets() : [], drag?.target)
+    draw(canvas, current, selected, preview(), free, drag?.target)
   }
 
   function cancel() {
@@ -60,13 +66,15 @@ export function createBoard(root, {onChange}) {
       angle = direction(selected.angle)
     }
     canvas.setPointerCapture(event.pointerId)
-    drag = {id: event.pointerId, start}
+    drag = {id: event.pointerId, start, clientX: event.clientX, clientY: event.clientY}
     render()
   }
   function move(event) {
     if (!drag || drag.id !== event.pointerId) return
     const pos = point(event)
-    if (!drag.position && centers(pos, drag.start) < 7) return
+    // Use CSS pixels so a small finger movement stays a tap on narrow screens.
+    const delta = Math.hypot(event.clientX - drag.clientX, event.clientY - drag.clientY)
+    if (!drag.position && delta < 6) return
     drag.position = {x: selected.x + pos.x - drag.start.x, y: selected.y + pos.y - drag.start.y}
     const inside = pos.x >= 0 && pos.x <= 800 && pos.y >= 0 && pos.y <= 500
     drag.target = inside ? destination(drag.position, slots, state, angle) : undefined
@@ -75,6 +83,11 @@ export function createBoard(root, {onChange}) {
   function up(event) {
     if (!drag || drag.id !== event.pointerId) return
     move(event)
+    // Returning to the original centre must not bypass the confirmation button.
+    if (drag.target && centers(drag.target, selected) < .001) {
+      drag = undefined
+      return render()
+    }
     if (drag.target) return commit(drag.target)
     if (drag.position) return cancel()
     drag = undefined
@@ -112,8 +125,6 @@ export function createBoard(root, {onChange}) {
       canvas.dataset.puzzle = puzzle.id
       slots = puzzle.slots.map(s => ({...s}))
       angles = [...new Set(slots.map(s => direction(s.angle)))].sort((a,b) => a-b)
-      const crossing = slots.some(a => slots.some(b => a !== b && centers(a, b) < .001))
-      helpText = crossing ? 'Pri krížení vyber zápalku za koniec.' : ''
       cancel()
     },
     getState: () => [...state],

@@ -28,7 +28,7 @@ V každej kategórii rastie náročnosť od 01 po 03.
 | A-R01 | after → before | IV + I = V |
 | A-R02 | before → after | VI − I = V |
 | A-R02 | before → first | V − I = IV |
-| A-R03 | i → aL, ii → aR | V + I = VI |
+| A-R03 | i → aL (60°), ii → aR (120°), obe otočenia potvrď na mieste | V + I = VI |
 | A-L01 | extra → mid | Dva štvorce so stranou 80, spoločná zvislá strana. |
 | A-L02 | left → downL, right → downR | Dva trojuholníky nad a pod úsečkou base. |
 | A-L03 | post → mid, alow → aL, blow → aR | Strecha naľavo. |

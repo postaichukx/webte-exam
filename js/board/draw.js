@@ -7,7 +7,7 @@ function stick(ctx, slot, color) {
     ctx.strokeStyle = paint
     ctx.lineWidth = width
     ctx.beginPath()
-    ctx.moveTo(-36, 0)
+    ctx.moveTo(-34, 0)
     ctx.lineTo(34, 0)
     ctx.stroke()
   }
@@ -25,13 +25,13 @@ function stick(ctx, slot, color) {
     wood.addColorStop(.72, '#eab567')
     wood.addColorStop(1, '#85471b')
     line(12, wood)
-    const head = ctx.createRadialGradient(30, -3, 1, 32, 0, 10)
+    const head = ctx.createRadialGradient(28, -3, 1, 30, 0, 10)
     head.addColorStop(0, '#ff8463')
     head.addColorStop(.55, '#cf3720')
     head.addColorStop(1, '#801d12')
     ctx.fillStyle = head
     ctx.beginPath()
-    ctx.ellipse(32, 0, 10, 8, 0, 0, Math.PI * 2)
+    ctx.ellipse(30, 0, 10, 8, 0, 0, Math.PI * 2)
     ctx.fill()
   }
   ctx.restore()
