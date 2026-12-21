@@ -1,6 +1,6 @@
 # Návrhy úloh B
 
-Porovnané s návrhmi A z e39640e. Náročnosť rastie od 01 po 03.
+Porovnané s návrhmi A z e39640e aj s dátami z 1b066bd. B-R02 rozdeľuje kríž, aby sa neopakoval presun jednotky z A-R02. Náročnosť rastie od 01 po 03.
 
 | ID | Začiatok | Cieľ a princíp |
 | --- | --- | --- |

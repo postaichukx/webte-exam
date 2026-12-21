@@ -18,7 +18,7 @@ Service worker uloží všetky herné zdroje naraz. Nová verzia počká na zatv
 
 ## Integračná kontrola 21. 12. 2026
 
-Lokálna kópia v podadresári /iskra/ s časťou A na 1b066bd. Pre každý riadok bol očakávaný výsledok po poslednom presune stav won a uzamknutá doska. Tabuľka uvádza úspešné varianty zo všetkých riešení. V týchto postupoch sa neprejavila chyba.
+Lokálna kontrola v podadresári /iskra/ a následne v samostatnom pracovnom strome /skuska/ s časťou A na 1b066bd. Dočasné zlúčenie prešlo bez konfliktov a bez vytvorenia spoločného commitu. Pre každý riadok bol očakávaný výsledok po poslednom presune stav won a uzamknutá doska. Tabuľka uvádza úspešné varianty zo všetkých riešení. V týchto postupoch sa neprejavila chyba.
 
 | Úloha | Chrome 159 | Firefox 159 |
 | --- | --- | --- |
@@ -36,9 +36,15 @@ Lokálna kópia v podadresári /iskra/ s časťou A na 1b066bd. Pre každý riad
 
 - Test prehliadačov použil myš, nápovedu, nesprávny presun, reset, náhľad a návrat, obnovenie B-N03 po prvom ťahu, prepínanie, tlačové štýly a offline obnovenie. Pri šírkach 320, 390, 768 a 1280 px nebolo vodorovné pretečenie.
 - V Chrome prešiel emulovaný dotyk, simulované zamietnutie povolenia, náklon a jeden aj dva impulzy. Tlač B-N01 do A4 vytvorila jednu stranu návodu bez menu a dosky.
-- Cache obsahovala 17 ciest vrátane oboch vstupov do hry, všetkých modulov dosky, štýlov a dát. V testovacej kópii prešla výmena v1 za v22 aj pridanie siedmej číselnej úlohy cez JSON online a potom offline. Finálna hra nemá testovací duplikát. Pri integračnom teste sa nevyskytla HTTP chyba.
+- Cache obsahovala 17 ciest vrátane oboch vstupov do hry, všetkých modulov dosky, štýlov a dát. V testovacej kópii prešla výmena v1 a neskôr v2 za skúšobnú v22 aj pridanie siedmej číselnej úlohy cez JSON online a potom offline. Finálna hra nemá testovací duplikát. Pri integračnom teste sa nevyskytla HTTP chyba.
 - Lokálny Nu Html Checker s voľbou --also-check-css pre index.html, css/app.css a css/board.css skončil bez hlásení. Nezávislá validácia cez online službu W3C CSS neprebehla.
 - Zostáva fyzický telefón a tablet, školský HTTPS, inštalácia na zariadení a opakovanie kontrol po spoločnom zlúčení a rozbalení finálneho ZIP.
+
+### Doplnené kontroly na spoločnej doske
+
+- V Chrome aj Firefoxe sme pre opakovateľnosť nastavili prvé tri ID v dočasnom profile na B-N01, A-N01 a B-N03. Po dvoch výhrach a prvom ťahu tretej úlohy sme prepli kategóriu, vrátili sa a zatvorili celý prehliadač. Nový proces s rovnakým profilom obnovil úlohu 3 zo 6 s jedným ťahom. Po náhľade a návrate druhý ťah priniesol výhru. Ďalšie tri ID sa neopakovali a nový cyklus začal na 1 zo 6. Samostatný priechod všetkých úloh používal náhodné poradie.
+- Po začatí záznamu test opäť zvolil aktívnu kategóriu. Nahrávanie pokračovalo. Po zastavení a prechode na ďalšiu úlohu zostal odkaz s pôvodným ID. Oba prehliadače stiahli neprázdny súbor a prehrali video z odkazu.
+- V jednom behu Firefoxu pri A-N03 test po výbere zvislého ramena opäť stlačil stred plusu a započítal sa iba jeden z dvoch ťahov. Presný priesečník neurčuje jednoznačné rameno. Po uchopení mimo stredu podľa návodu prešli oba varianty. Potvrdená chyba dosky A sa nezistila.
 
 ## Odovzdanie časti A
 

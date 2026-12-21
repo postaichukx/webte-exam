@@ -83,3 +83,11 @@ Doplnenie používateľa k publikovaniu: „Тільки локальні ком
 • Пиши оригінальний код, зрозумілий для захисту. Не копіюй реалізацію чужої гри. Документуй фактичне використання AI й промпти без секретів у docs/prompts-a.md або docs/prompts-b.md. Поясни свою реалізацію словацькою в docs/part-a.md або docs/part-b.md. В кінці надай перелік файлів, комітів, 9 задач, перевірок і того, що має знати напарник. Не здавай роботу від імені студентів.
 
 ```
+
+## Aktualizácia od používateľa 21. 12. 2026 po dokončení časti A
+
+Obsah doplňujúceho promptu v skrátenej podobe bez údajov z preposlanej správy:
+
+> Продовжуй з поточного стану. Виконай git fetch origin, збережи роботу у feature/b-game від 1153018. Прочитай контракт, документацію, дані, код дошки, відео, CSS і тестову сторінку Agent A з origin/feature/a-board на 1b066bd. Для перевірки створи окремий integration worktree і тимчасово об’єднай обидві гілки без публікації. Не змінюй чужі файли або спільний API. Використай справжнє поле. Перевір відмінність дев’яти задач, вигляд, усі 18 задач і альтернативи, відновлення після закриття браузера, перемикання категорій, лічильник, блокування, відео після переходу, датчики, друк, PWA з підкаталогу, Chrome і Firefox та валідацію. Задокументуй використання AI, результати та обмеження. Фінальні PROMPTS.md та ZIP збирає Agent A. Публікація лише за наявності дозволу.
+
+Codex vytvoril samostatný pracovný strom, zmenil princíp B-R02, upravil viditeľnosť výsledku a ošetril opakované stlačenie aktívnej kategórie. Rozšíril automatizáciu o nový proces prehliadača, kontrolu počtu ťahov, prehratie a stiahnutie videa po prechode na ďalšiu úlohu.
