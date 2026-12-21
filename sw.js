@@ -1,6 +1,8 @@
+import {validate} from './js/game/game.js'
+
 // Samostatná vyrovnávacia pamäť pre každý podadresár školského servera.
 const prefix = 'iskra:' + self.registration.scope + ':'
-const version = prefix + 'v3'
+const version = prefix + 'v4'
 const files = [
   './', './index.html', './manifest.webmanifest',
   './icons/iskra.svg', './icons/192.png', './icons/512.png',
@@ -11,8 +13,13 @@ const files = [
 ]
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(version).then(cache =>
-    cache.addAll(files.map(file => new Request(file, {cache: 'reload'})))))
+  event.waitUntil((async () => {
+    const cache = await caches.open(version)
+    await cache.addAll(files.map(file => new Request(file, {cache: 'reload'})))
+    const a = await cache.match('./data/a.json')
+    const b = await cache.match('./data/b.json')
+    validate(await a.json(), await b.json())
+  })())
 })
 
 self.addEventListener('activate', event => {
@@ -36,14 +43,18 @@ async function respond(request) {
   } catch {
     return cached
   }
-  if (response.ok) {
-    const data = await response.clone().json().catch(() => null)
-    if (Array.isArray(data)) {
-      const key = new URL(request.url)
-      key.search = ''
-      await cache.put(key.href, response.clone()).catch(() => {})
-    }
+  if (!response.ok) return response
+  // Chybnú aktualizáciu ukážeme v aplikácii, ale ponecháme funkčnú offline verziu.
+  const key = new URL(request.url)
+  key.search = ''
+  const other = key.pathname.endsWith('/a.json') ? './data/b.json' : './data/a.json'
+  const companion = await cache.match(other)
+  try {
+    validate(await response.clone().json(), await companion.json())
+  } catch {
+    return response
   }
+  await cache.put(key.href, response.clone()).catch(() => {})
   return response
 }
 

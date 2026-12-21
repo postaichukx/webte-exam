@@ -132,7 +132,7 @@ try {
 }
 
 if (!import.meta.hot && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').then(registration => {
+  navigator.serviceWorker.register('./sw.js', {type: 'module'}).then(registration => {
     const worker = registration.installing
     worker?.addEventListener('statechange', () => {
       if (worker.state === 'redundant' && !registration.active) {
