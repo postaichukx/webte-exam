@@ -97,7 +97,7 @@ async function checkOfflineFiles(page) {
 }
 
 async function check(browser) {
-  const page = await browser.newPage({viewport:{width:1280,height:940}})
+  const page = await browser.newPage({viewport:{width:process.argv.includes('--narrow') ? 320 : 1280,height:940}})
   page.setDefaultTimeout(6000)
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
@@ -180,7 +180,7 @@ async function restart(engine, options) {
   const profile = await mkdtemp(join(tmpdir(), 'iskra-test-'))
   let context
   async function launch() {
-    context = await engine.launchPersistentContext(profile, {...options, viewport:{width:1280,height:940}})
+    context = await engine.launchPersistentContext(profile, {...options, viewport:{width:process.argv.includes('--narrow') ? 320 : 1280,height:940}})
     const page = await context.newPage()
     page.setDefaultTimeout(8000)
     await page.goto(url)
