@@ -75,6 +75,7 @@ function start(puzzles, createBoard) {
     preview = show
     board.load(puzzle, show ? puzzle.solutions[0] : group.progress.round.state)
     render()
+    byId('board-root').scrollIntoView({block: 'nearest'})
   }
   function reset() {
     group.progress.round = initial(puzzle)
@@ -83,12 +84,14 @@ function start(puzzles, createBoard) {
   }
   for (const button of buttons) {
     button.disabled = !groups.has(button.dataset.category)
-    button.onclick = () => open(button.dataset.category)
+    button.onclick = () => {
+      if (category !== button.dataset.category) open(button.dataset.category)
+    }
   }
   byId('next').onclick = () => {
     group.progress = advance(group.list, group.progress)
     open(category)
-    byId('game').scrollIntoView({block: 'nearest'})
+    byId('game').scrollIntoView({block: 'start'})
   }
   byId('help').onclick = () => showHint(byId('hint').hidden)
   byId('solution').onclick = () => view(!preview)

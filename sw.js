@@ -1,6 +1,6 @@
 // Samostatná vyrovnávacia pamäť pre každý podadresár školského servera.
 const prefix = 'iskra:' + self.registration.scope + ':'
-const version = prefix + 'v1'
+const version = prefix + 'v2'
 const files = [
   './', './index.html', './manifest.webmanifest',
   './icons/iskra.svg', './icons/192.png', './icons/512.png',

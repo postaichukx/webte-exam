@@ -56,6 +56,7 @@ nav button[aria-pressed=true] b { color: #ffd28b }
 }
 #board-root { grid-column: 1; grid-row: 1 / 3 }
 .task, .actions { grid-column: 2 }
+.task h2 { font-size: clamp(1.9rem, 3vw, 2.4rem) }
 .label { color: #97331e; margin: .4rem 0 1.1rem; letter-spacing: .05em }
 #moves { color: #584538; letter-spacing: normal }
 #instruction { font-size: 1.1rem; margin: .85rem 0 1.5rem }
@@ -71,7 +72,7 @@ nav button[aria-pressed=true] b { color: #ffd28b }
   border-radius: 12px;
   margin: 0;
 }
-#result { font-weight: 700 }
+#result { font-weight: 700; margin: 0 0 1rem }
 #result.won { background: #d7eddd; color: #144735 }
 #result.failed { background: #ffe0d3; color: #882713 }
 #rules { border-top: 1px solid #d9cdbb; padding: 2rem 0 4rem; margin-top: 2rem }
@@ -82,16 +83,15 @@ li { margin-bottom: .85rem }
 #current { color: #8b341e; font-weight: 600 }
 @media (max-width: 880px) {
   header span { display: none }
-  .bar { flex-wrap: wrap; padding: 1rem 0 }
+  .bar { flex-wrap: wrap; padding: .8rem 0; gap: .45rem }
   .layout { display: flex; flex-direction: column }
   .label { margin: 0 0 .45rem }
-  h2 { font-size: 1.85rem }
+  .task h2 { font-size: 1.85rem }
   #instruction { font-size: 1rem; margin: .5rem 0 1rem }
   .actions { display: grid; grid-template-columns: 1fr 1fr }
-  #result, #hint, #next, #solution { grid-column: 1 / -1 }
+  #hint, #next, #solution { grid-column: 1 / -1 }
   #reset { grid-area: 1 / 2 }
   #help { grid-area: 1 / 1 }
-  #result { grid-row: 2 }
   #next { margin-top: 0 }
 }
 @media (max-width: 620px) {
