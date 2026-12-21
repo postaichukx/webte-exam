@@ -21,3 +21,20 @@ export function nearest(point, slots, radius, metric = distance) {
 
 export const centers = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
 export const direction = angle => ((angle % 180) + 180) % 180
+
+// Resolve the nearest slot before checking occupancy. Otherwise a drop on an
+// occupied bar of "=" could jump to the neighbouring free bar.
+export function destination(point, slots, state, angle) {
+  const aligned = slots.filter(s => direction(s.angle) === angle)
+  const closest = nearest(point, aligned, 34, centers)
+  return closest && !state.includes(closest.id) ? closest : undefined
+}
+
+export function checkedState(puzzle, state) {
+  const ids = new Set(puzzle.slots.map(s => s.id))
+  if (state.length !== puzzle.start.length || new Set(state).size !== state.length ||
+      !state.every(id => ids.has(id))) {
+    throw new Error('Neplatné rozloženie zápaliek.')
+  }
+  return [...state]
+}

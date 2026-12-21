@@ -1,5 +1,5 @@
 import {video} from './video.js'
-import {centers, direction, nearest} from './geometry.js'
+import {centers, checkedState, destination, direction, nearest} from './geometry.js'
 import {draw} from './draw.js'
 
 export function createBoard(root, {onChange}) {
@@ -17,6 +17,7 @@ export function createBoard(root, {onChange}) {
   const events = new AbortController()
   let slots = [], angles = [], state = []
   let selected, angle, drag, locked = false
+  let helpText
 
   const occupied = () => slots.filter(s => state.includes(s.id))
   const targets = () => slots.filter(s => !state.includes(s.id) && direction(s.angle) === angle)
@@ -27,7 +28,7 @@ export function createBoard(root, {onChange}) {
     confirm.hidden = !selected || Boolean(drag) || !inPlace()
     const help = locked ? 'Pole je uzamknuté.' : selected
       ? angle + '° · Presuň zápalku na vyznačené miesto.'
-      : 'Vyber zápalku alebo ju potiahni.'
+      : helpText || 'Vyber zápalku alebo ju potiahni.'
     if (status.textContent !== help) status.textContent = help
     draw(canvas, occupied(), selected, preview(), selected ? targets() : [], drag?.target)
   }
@@ -68,9 +69,7 @@ export function createBoard(root, {onChange}) {
     if (!drag.position && centers(pos, drag.start) < 7) return
     drag.position = {x: selected.x + pos.x - drag.start.x, y: selected.y + pos.y - drag.start.y}
     const inside = pos.x >= 0 && pos.x <= 800 && pos.y >= 0 && pos.y <= 500
-    const aligned = slots.filter(s => direction(s.angle) === angle)
-    const closest = inside && nearest(drag.position, aligned, 34, centers)
-    drag.target = closest && !state.includes(closest.id) ? closest : undefined
+    drag.target = inside ? destination(drag.position, slots, state, angle) : undefined
     render()
   }
   function up(event) {
@@ -109,10 +108,12 @@ export function createBoard(root, {onChange}) {
 
   return {
     load(puzzle, saved = puzzle.start) {
+      state = checkedState(puzzle, saved)
       canvas.dataset.puzzle = puzzle.id
       slots = puzzle.slots.map(s => ({...s}))
       angles = [...new Set(slots.map(s => direction(s.angle)))].sort((a,b) => a-b)
-      state = [...saved]
+      const crossing = slots.some(a => slots.some(b => a !== b && centers(a, b) < .001))
+      helpText = crossing ? 'Pri krížení vyber zápalku za koniec.' : ''
       cancel()
     },
     getState: () => [...state],
