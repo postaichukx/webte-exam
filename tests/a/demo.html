@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="sk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iskra · Test poľa A</title>
+<link rel="stylesheet" href="../../css/board.css">
+<style>
+body { max-width: 860px; margin: 3vh auto; padding: 0 12px; font: 1rem/1.5 system-ui; color: #34251d; background: #faf6ef }
+select, button { font: inherit }
+</style>
+<h1>Iskra · Test poľa</h1>
+<select aria-label="Úloha"></select>
+<button type="button">Odznova</button>
+<p></p>
+<div id="board-root"></div>
+<output></output>
+<script type="module">
+import {createBoard} from '../../js/board/index.js'
+const puzzles = await (await fetch('../../data/a.json')).json()
+const select = document.querySelector('select')
+const output = document.querySelector('output')
+for (const p of puzzles) select.add(new Option(p.id + ' · ' + p.title))
+let board
+function reset() {
+  board?.destroy()
+  const p = puzzles[select.selectedIndex]
+  let moves = 0
+  document.querySelector('p').textContent = p.instruction
+  output.textContent = ''
+  board = createBoard(document.querySelector('#board-root'), {onChange(state) {
+    moves++
+    const solved = moves === p.moves && p.solutions.some(s => s.every(id => state.includes(id)))
+    output.textContent = 'Ťahy ' + moves + ' · ' + (solved ? 'Správne!' : state.join(' '))
+  }})
+  board.load(p)
+}
+select.onchange = document.querySelector('button').onclick = reset
+reset()
+</script>
+</html>
