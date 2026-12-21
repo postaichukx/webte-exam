@@ -66,6 +66,36 @@ async function checkRecording(page) {
   }))
 }
 
+async function checkOfflineFiles(page) {
+  const files = ['', 'index.html', 'manifest.webmanifest', 'icons/iskra.svg',
+    'icons/192.png', 'icons/512.png', 'css/board.css', 'css/app.css',
+    'js/app.js', 'js/game/game.js', 'js/game/gestures.js', 'js/board/index.js',
+    'js/board/geometry.js', 'js/board/draw.js', 'js/board/video.js',
+    'data/a.json', 'data/b.json']
+  const result = await page.evaluate(async files => {
+    const icon = document.querySelector('link[rel=icon]').href
+    const manifest = await (await fetch(document.querySelector('link[rel=manifest]').href)).json()
+    const sizes = []
+    for (const src of [icon,...manifest.icons.map(item => item.src)]) {
+      const img = new Image()
+      img.src = src
+      await img.decode()
+      sizes.push([img.naturalWidth,img.naturalHeight])
+    }
+    const missing = []
+    for (const file of files) {
+      const path = new URL(file, location.href)
+      const cached = await caches.match(path)
+      if (!cached?.ok || !(await (await fetch(path)).blob()).size) missing.push(file)
+    }
+    return {missing, sizes, name:manifest.short_name, start:new URL(manifest.start_url,location.href).href}
+  },files)
+  assert.deepEqual(result.missing,[])
+  assert.deepEqual(result.sizes,[[512,512],[192,192],[512,512]])
+  assert.equal(result.name,'Iskra')
+  assert.equal(result.start,url)
+}
+
 async function check(browser) {
   const page = await browser.newPage({viewport:{width:1280,height:940}})
   page.setDefaultTimeout(6000)
@@ -94,10 +124,13 @@ async function check(browser) {
         await page.click('#reset')
         const targets = end.filter(s => !p.start.includes(s))
         for (const from of p.start.filter(s => !end.includes(s))) {
+          const before = await page.innerText('#moves')
           await page.click('#solution')
           assert(await page.isVisible('#result.preview'))
+          assert.match(await page.innerText('#board-root .tools:first-of-type'), /uzamknuté/)
           await page.click('#solution')
           assert.equal(await page.innerText('#result'),'')
+          assert.equal(await page.innerText('#moves'),before)
           const target = targets.shift()
           await drag(page,p,from,target)
           assert.equal(await page.innerText('#moves'), 'Ťahy ' + (p.moves-targets.length) + ' / ' + p.moves,
@@ -135,6 +168,7 @@ async function check(browser) {
     await page.reload()
     await page.waitForSelector('canvas')
     await page.click('[data-category=numeric]')
+    await checkOfflineFiles(page)
   }
   assert.deepEqual(errors,[])
   console.log(browser.version(), seen.size, 'úloh, tlač, šírky a', dev ? 'Vite OK' : 'offline OK')
