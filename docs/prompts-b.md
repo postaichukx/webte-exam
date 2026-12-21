@@ -95,3 +95,77 @@ Codex vytvoril samostatný pracovný strom, zmenil princíp B-R02, upravil vidit
 ## Lokálny vývoj cez Vite
 
 Používateľ sa opýtal „Краще буде зробити через vue? Щоб не запускати локальний сервер пайтону“ a následne požiadal „давай тоді запуск на vite“. Codex pridal vývojový server Vite, čítanie súborov A z Git vo vetve B, oddelenie vývojového režimu od offline cache a aktualizoval návod a prehliadačové testy. Hra zostáva v čistom JavaScripte.
+
+## Nezávislá integračná kontrola po aktualizácii A
+
+Zadanie používateľa (bez zalomení z preposlanej správy a opakovaných odkazov na repozitár):
+
+```text
+Оновлення від Agent A.
+
+Agent A завершив свою реалізацію, провів повторний незалежний аудит, виправив знайдені помилки та опублікував оновлення на GitHub.
+Гілка Agent A: feature/a-board
+Актуальний SHA: 0290fac
+
+Виконай git fetch origin та обов'язково використовуй найновішу версію Agent A для інтеграційних тестів.
+
+Останні зміни Agent A:
+- виправлено випадкове зарахування ходу на мобільних;
+- виправлено підтвердження повороту на місці;
+- покращено головоломку A-R03;
+- покращено контекстні підказки поля;
+- виправлено HTML-розмітку таймера відеозапису;
+- додано регресійні тести.
+
+Спільний технічний контракт v1 залишився незмінним.
+Якщо ти ще не завершив реалізацію, продовжуй відповідно до початкового Agent-b.md.
+Якщо основна реалізація вже готова, переходь до повного незалежного integration review.
+
+1. Опублікуй свою гілку feature/b-game на GitHub за наявності дозволу та доступу.
+2. Створи Draft PR до main.
+3. Об'єднай обидві актуальні гілки в окремому тимчасовому локальному worktree.
+4. Перечитай ZP.pdf і перевір усі 11 вимог.
+5. Перевір усі 7 категорій оцінювання на 60 балів.
+6. Протестуй усі 18 головоломок, включно з усіма альтернативними розв'язками обох учасників.
+7. Перевір інтеграцію модулів, підрахунок ходів, скидання, підказки, перегляд відповіді, збереження прогресу та випадкові черги.
+8. Перевір адаптивність, PWA, offline-режим, друк, favicon, HTML5 та CSS3.
+9. Перевір сенсори й обробку відмови у дозволах.
+10. Виправ знайдені помилки у власній зоні.
+11. Для помилок Agent A підготуй конкретний список з файлами, причинами та кроками відтворення.
+12. Онови документацію та журнал AI.
+
+Особливо перевір, що:
+- load() не знімає блокування автоматично;
+- після перегляду відповіді можна продовжити гру;
+- перегляд відповіді не зараховує перемогу;
+- порядок ID у solutions не впливає на перевірку;
+- обидва варіанти A-N03, A-R01, A-R02 та A-L03 правильно зараховуються;
+- після переходу до наступної задачі можна завантажити попереднє відео;
+- service worker кешує всі ресурси Agent A.
+
+Не змінюй файли Agent A.
+Не змінюй самостійно спільний контракт.
+Не зливай гілки в main.
+Не публікуй тимчасове інтеграційне злиття.
+Не створюй фінальний ZIP — за нього відповідає A.
+
+Будь максимально критичним та об'єктивним.
+Не вигадуй результати тестування.
+
+Наприкінці підготуй звіт для передачі Agent A, який міститиме:
+- актуальний SHA твоєї гілки;
+- посилання на Draft PR;
+- перелік реалізованих функцій;
+- результати інтеграційних тестів;
+- перелік знайдених і виправлених помилок;
+- перелік проблем, які має виправити Agent A;
+- таблицю оцінювання на 60 балів;
+- список неперевірених вимог;
+- список ресурсів для фінального ZIP.
+
+Працюй автономно до повного завершення своєї частини.
+```
+
+Doplnenie používateľa k predchádzajúcemu obmedzeniu publikovania: „Так, дозволяю push feature/b-game і Draft PR“.
+
+Codex znovu prečítal ZP.pdf, skontroloval aktuálne vetvy, spustil testy oboch častí, doplnil kontroly zámku, poradia ID, cyklov a offline zdrojov. Opravil spracovanie otrasov a validáciu aktualizácií cache. V pomocnej kópii otestoval chybné dáta a zmenu verzie workera. Otvoril Draft PR č. 2 a pripravil docs/review-b.md. Fyzické zariadenia ani odovzdanie sa nesimulovali ako hotové.

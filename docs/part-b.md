@@ -16,7 +16,11 @@ Po stlačení tlačidla žiadame povolenia oboch rozhraní, ak ich prehliadač v
 
 Service worker uloží všetky herné zdroje naraz. Nová verzia počká na zatvorenie starých kariet. Pri aktivácii vymaže len staršie verzie pre vlastný rozsah. Program číta z pamäte cache, oba JSON skúša najprv zo siete. Pri výpadku použije uloženú odpoveď.
 
-## Integračná kontrola 21. 12. 2026
+## Aktuálna kontrola s A na 0290fac
+
+[Nezávislý prehľad kontrol](review-b.md) zahŕňa opakovanie testov po zmenách A. Worker v4 je modul, ktorý pred uložením údajov používa rovnakú funkciu validate ako aplikácia. Detektor otrasov pri prerušení krátkej pauzy ruší začiatok merania pokoja.
+
+## Prvá integračná kontrola 21. 12. 2026
 
 Lokálna kontrola v podadresári /iskra/ a následne v samostatnom pracovnom strome /skuska/ s časťou A na 1b066bd. Dočasné zlúčenie prešlo bez konfliktov a bez vytvorenia spoločného commitu. Pre každý riadok bol očakávaný výsledok po poslednom presune stav won a uzamknutá doska. Tabuľka uvádza úspešné varianty zo všetkých riešení. V týchto postupoch sa neprejavila chyba.
 

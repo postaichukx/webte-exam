@@ -55,6 +55,8 @@ V spoločnom zdrojovom strome spusti `node --test tests/a/*.mjs tests/b/*.mjs`. 
 - A vytvoril [dosku a video](docs/part-a.md), [deväť úloh A](docs/puzzles-a.md), testy dosky a prípravu archívu.
 - B vytvoril [rozhranie, hernú logiku, gestá a PWA](docs/part-b.md), [deväť úloh B](docs/puzzles-b.md), integračné testy a README. Výsledky a zostávajúce kontroly sú v dokumentácii časti B.
 
+[Integračná kontrola podľa jedenástich požiadaviek a siedmich oblastí hodnotenia](docs/review-b.md) uvádza overené verzie, postupy a zostávajúce skúšky na školskom serveri. Pri aktualizácii dát worker overuje aj jedinečnosť ID voči druhému súboru. Chybné dáta sa zobrazia ako chyba online, posledné platné údaje zostanú dostupné offline.
+
 ## Použitie umelej inteligencie
 
 Pri oboch častiach bol použitý OpenAI Codex na návrh úloh, programovanie, testy a dokumentáciu. V časti B vytvoril aj grafiku ikony, štýly a pravidlá hry. Vstupy zaznamenávajú [denník A](docs/prompts-a.md) a [denník B](docs/prompts-b.md). Skript A ich pri balení spojí do [PROMPTS.md](PROMPTS.md) v koreni ZIP. Za vysvetlenie implementácie a odovzdaný výsledok zodpovedajú členovia tímu.
