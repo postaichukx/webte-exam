@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf1">
+  <title>Iskra · Zápalkové hlavolamy</title>
+  <link rel="icon" href="./icons/iskra.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/board.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="./icons/iskra.svg" width="46" height="46" alt="">Iskra</h1>
+    <span>Zápalkové hlavolamy</span>
+    <button id="sensors" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+      Mobilné gestá
+    </button>
+    <a href="#rules">Ako hrať</a>
+  </header>
+  <div id="notice" role="status"></div>
+  <div id="warning" role="status"></div>
+  <main>
+    <p id="loading" role="alert">Načítavam hlavolamy…</p>
+    <div id="game" hidden>
+      <div class="bar">
+        <nav aria-label="Kategórie">
+          <button data-category="numeric"><b aria-hidden="true">123</b> Číslice</button>
+          <button data-category="roman"><b aria-hidden="true">IV</b> Rímske čísla</button>
+          <button data-category="logic"><b aria-hidden="true">◇</b> Logika</button>
+        </nav>
+        <div class="progress"><span id="counter"></span><span id="dots" aria-hidden="true"></span></div>
+      </div>
+      <div class="layout">
+        <div class="task">
+          <div class="label"><span id="code"></span><span id="moves"></span></div>
+          <h2 id="title">Hlavolam</h2>
+          <p id="instruction"></p>
+          <p role="status" id="result"></p>
+        </div>
+        <div id="board-root"></div>
+        <div class="actions">
+          <button id="help" aria-controls="hint" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"/></svg>
+            Nápoveda
+          </button>
+          <p id="hint" hidden></p>
+          <button id="solution">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Ukázať riešenie</span>
+          </button>
+          <button id="reset">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+            Odznova
+          </button>
+          <button id="next">Ďalšia úloha <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <section id="rules" tabindex="-1">
+    <h2>Iskra · Ako hrať</h2>
+    <p>Vyrieš zápalkový hlavolam presne určeným počtom presunov. Vyber si číslice, rímske čísla alebo logiku. Úlohy idú v náhodnom poradí. Každá kategória si pamätá tvoj postup v tomto prehliadači.</p>
+    <p id="current"></p>
+    <ol>
+      <li><strong>Presun a otočenie.</strong> Vyber zápalku myšou alebo prstom. Tlačidlom Otočiť postupne meníš jej smer. Potiahni ju na vyznačené miesto a pusť. Pri otočení na mieste použi Potvrdiť otočenie. Zápalky sa môžu krížiť, napríklad v pluse.</li>
+      <li><strong>Kontrola.</strong> Jeden presun aj s otočením je jeden ťah. Po poslednom ťahu uvidíš výsledok. Nápoveda ponúkne radu. Ukázať riešenie zobrazí vzor bez výhry, Späť do hry obnoví tvoje ťahy.</li>
+      <li><strong>Ďalší pokus.</strong> Odznova obnoví začiatok úlohy. Ďalšia úloha preskočí aj nedokončenú úlohu až do ďalšieho kola.</li>
+      <li><strong>Video.</strong> Pred prvým ťahom stlač Nahrať video, po riešení Zastaviť a potom Stiahnuť video. Nahráva sa len plocha. Ulož si záznam pred ďalším nahrávaním alebo zatvorením stránky.</li>
+      <li><strong>Mobilné gestá.</strong> Hore zapni Mobilné gestá a povoľ prístup k senzorom. Drž telefón rovno a nakloň ho doľava pre riešenie. Pred ďalším náklonom ho vyrovnaj. Dvakrát krátko zatras s krátkou pauzou v priebehu sekundy pre nový pokus. Vždy môžeš použiť aj tlačidlá.</li>
+    </ol>
+    <a href="#game">Späť k úlohe ↑</a>
+  </section>
+</body>
+</html>

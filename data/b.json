@@ -1,0 +1,982 @@
+[
+  {
+    "id": "B-N01",
+    "category": "numeric",
+    "title": "Súboj trojok",
+    "instruction": "Presuň jednu zápalku v jednej číslici tak, aby platila nerovnosť. Znak < ponechaj.",
+    "hint": "Skús zmenšiť ľavú trojku alebo zväčšiť pravú.",
+    "moves": 1,
+    "slots": [
+      {
+        "id": "la",
+        "x": 225,
+        "y": 170,
+        "angle": 0
+      },
+      {
+        "id": "lb",
+        "x": 265,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "lc",
+        "x": 265,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "ld",
+        "x": 225,
+        "y": 330,
+        "angle": 0
+      },
+      {
+        "id": "le",
+        "x": 185,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "lf",
+        "x": 185,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "lg",
+        "x": 225,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "ra",
+        "x": 575,
+        "y": 170,
+        "angle": 0
+      },
+      {
+        "id": "rb",
+        "x": 615,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "rc",
+        "x": 615,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "rd",
+        "x": 575,
+        "y": 330,
+        "angle": 0
+      },
+      {
+        "id": "re",
+        "x": 535,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "rf",
+        "x": 535,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "rg",
+        "x": 575,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "lt1",
+        "x": 400,
+        "y": 222,
+        "angle": 135
+      },
+      {
+        "id": "lt2",
+        "x": 400,
+        "y": 278,
+        "angle": 45
+      }
+    ],
+    "start": [
+      "la",
+      "lb",
+      "lc",
+      "ld",
+      "lg",
+      "lt1",
+      "lt2",
+      "ra",
+      "rb",
+      "rc",
+      "rd",
+      "rg"
+    ],
+    "solutions": [
+      [
+        "la",
+        "lb",
+        "ld",
+        "le",
+        "lg",
+        "lt1",
+        "lt2",
+        "ra",
+        "rb",
+        "rc",
+        "rd",
+        "rg"
+      ],
+      [
+        "la",
+        "lb",
+        "lc",
+        "ld",
+        "lg",
+        "lt1",
+        "lt2",
+        "ra",
+        "rc",
+        "rd",
+        "rf",
+        "rg"
+      ]
+    ]
+  },
+  {
+    "id": "B-N02",
+    "category": "numeric",
+    "title": "Výmena susedov",
+    "instruction": "Presuň presne jednu zápalku medzi číslicami, aby platila nerovnosť. Znak > nemeň.",
+    "hint": "Deviatke chýba jedna zápalka do osmičky.",
+    "moves": 1,
+    "slots": [
+      {
+        "id": "la",
+        "x": 225,
+        "y": 170,
+        "angle": 0
+      },
+      {
+        "id": "lb",
+        "x": 265,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "lc",
+        "x": 265,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "ld",
+        "x": 225,
+        "y": 330,
+        "angle": 0
+      },
+      {
+        "id": "le",
+        "x": 185,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "lf",
+        "x": 185,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "lg",
+        "x": 225,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "ra",
+        "x": 575,
+        "y": 170,
+        "angle": 0
+      },
+      {
+        "id": "rb",
+        "x": 615,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "rc",
+        "x": 615,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "rd",
+        "x": 575,
+        "y": 330,
+        "angle": 0
+      },
+      {
+        "id": "re",
+        "x": 535,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "rf",
+        "x": 535,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "rg",
+        "x": 575,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "gt1",
+        "x": 400,
+        "y": 222,
+        "angle": 45
+      },
+      {
+        "id": "gt2",
+        "x": 400,
+        "y": 278,
+        "angle": 135
+      }
+    ],
+    "start": [
+      "la",
+      "lb",
+      "lc",
+      "ld",
+      "le",
+      "lf",
+      "lg",
+      "gt1",
+      "gt2",
+      "ra",
+      "rb",
+      "rc",
+      "rd",
+      "rf",
+      "rg"
+    ],
+    "solutions": [
+      [
+        "la",
+        "lb",
+        "lc",
+        "ld",
+        "lf",
+        "lg",
+        "gt1",
+        "gt2",
+        "ra",
+        "rb",
+        "rc",
+        "rd",
+        "re",
+        "rf",
+        "rg"
+      ]
+    ]
+  },
+  {
+    "id": "B-N03",
+    "category": "numeric",
+    "title": "Dve nuly",
+    "instruction": "V každej nule premiestni jednu zápalku vnútri číslice. Vytvor pravdivú nerovnosť so znakom <.",
+    "hint": "Obe nové číslice majú vodorovný stred.",
+    "moves": 2,
+    "slots": [
+      {
+        "id": "la",
+        "x": 225,
+        "y": 170,
+        "angle": 0
+      },
+      {
+        "id": "lb",
+        "x": 265,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "lc",
+        "x": 265,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "ld",
+        "x": 225,
+        "y": 330,
+        "angle": 0
+      },
+      {
+        "id": "le",
+        "x": 185,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "lf",
+        "x": 185,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "lg",
+        "x": 225,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "ra",
+        "x": 575,
+        "y": 170,
+        "angle": 0
+      },
+      {
+        "id": "rb",
+        "x": 615,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "rc",
+        "x": 615,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "rd",
+        "x": 575,
+        "y": 330,
+        "angle": 0
+      },
+      {
+        "id": "re",
+        "x": 535,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "rf",
+        "x": 535,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "rg",
+        "x": 575,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "lt1",
+        "x": 400,
+        "y": 222,
+        "angle": 135
+      },
+      {
+        "id": "lt2",
+        "x": 400,
+        "y": 278,
+        "angle": 45
+      }
+    ],
+    "start": [
+      "la",
+      "lb",
+      "lc",
+      "ld",
+      "le",
+      "lf",
+      "lt1",
+      "lt2",
+      "ra",
+      "rb",
+      "rc",
+      "rd",
+      "re",
+      "rf"
+    ],
+    "solutions": [
+      [
+        "la",
+        "lc",
+        "ld",
+        "le",
+        "lf",
+        "lg",
+        "lt1",
+        "lt2",
+        "ra",
+        "rb",
+        "rc",
+        "rd",
+        "rf",
+        "rg"
+      ]
+    ]
+  },
+  {
+    "id": "B-R01",
+    "category": "roman",
+    "title": "Opačný pohľad",
+    "instruction": "Presuň dve zápalky znaku < tak, aby porovnanie platilo. Čísla nemeň.",
+    "hint": "Desať je viac ako päť.",
+    "moves": 2,
+    "slots": [
+      {
+        "id": "x1",
+        "x": 200,
+        "y": 250,
+        "angle": 60
+      },
+      {
+        "id": "x2",
+        "x": 200,
+        "y": 250,
+        "angle": 120
+      },
+      {
+        "id": "v1",
+        "x": 580,
+        "y": 250,
+        "angle": 60
+      },
+      {
+        "id": "v2",
+        "x": 620,
+        "y": 250,
+        "angle": 120
+      },
+      {
+        "id": "lt1",
+        "x": 400,
+        "y": 222,
+        "angle": 135
+      },
+      {
+        "id": "lt2",
+        "x": 400,
+        "y": 278,
+        "angle": 45
+      },
+      {
+        "id": "gt1",
+        "x": 400,
+        "y": 222,
+        "angle": 45
+      },
+      {
+        "id": "gt2",
+        "x": 400,
+        "y": 278,
+        "angle": 135
+      },
+      {
+        "id": "bar",
+        "x": 400,
+        "y": 250,
+        "angle": 0
+      }
+    ],
+    "start": [
+      "x1",
+      "x2",
+      "lt1",
+      "lt2",
+      "v1",
+      "v2"
+    ],
+    "solutions": [
+      [
+        "x1",
+        "x2",
+        "gt1",
+        "gt2",
+        "v1",
+        "v2"
+      ]
+    ]
+  },
+  {
+    "id": "B-R02",
+    "category": "roman",
+    "title": "Rozpletená desiatka",
+    "instruction": "Dvoma ťahmi zmeň iba ľavé číslo, aby nerovnosť platila. Použi len rímske číslice I a X a obe zápalky.",
+    "hint": "Rozdeľ kríž na dve samostatné číslice s rovnakou hodnotou.",
+    "moves": 2,
+    "slots": [
+      {
+        "id": "x1",
+        "x": 200,
+        "y": 250,
+        "angle": 60
+      },
+      {
+        "id": "x2",
+        "x": 200,
+        "y": 250,
+        "angle": 120
+      },
+      {
+        "id": "lt1",
+        "x": 400,
+        "y": 222,
+        "angle": 135
+      },
+      {
+        "id": "lt2",
+        "x": 400,
+        "y": 278,
+        "angle": 45
+      },
+      {
+        "id": "before",
+        "x": 535,
+        "y": 250,
+        "angle": 90
+      },
+      {
+        "id": "a",
+        "x": 600,
+        "y": 250,
+        "angle": 60
+      },
+      {
+        "id": "b",
+        "x": 600,
+        "y": 250,
+        "angle": 120
+      },
+      {
+        "id": "i",
+        "x": 170,
+        "y": 250,
+        "angle": 90
+      },
+      {
+        "id": "ii",
+        "x": 230,
+        "y": 250,
+        "angle": 90
+      },
+      {
+        "id": "bar",
+        "x": 200,
+        "y": 330,
+        "angle": 0
+      }
+    ],
+    "start": [
+      "x1",
+      "x2",
+      "lt1",
+      "lt2",
+      "before",
+      "a",
+      "b"
+    ],
+    "solutions": [
+      [
+        "i",
+        "ii",
+        "lt1",
+        "lt2",
+        "before",
+        "a",
+        "b"
+      ]
+    ]
+  },
+  {
+    "id": "B-R03",
+    "category": "roman",
+    "title": "Dvojitá oprava",
+    "instruction": "Tromi ťahmi zmeň IV na iné číslo z I a V a obráť znak >. Pravú stranu IX zachovaj.",
+    "hint": "Zmeň štvorku na šestku a porovnaj ju s deviatkou.",
+    "moves": 3,
+    "slots": [
+      {
+        "id": "i",
+        "x": 135,
+        "y": 250,
+        "angle": 90
+      },
+      {
+        "id": "j",
+        "x": 265,
+        "y": 250,
+        "angle": 90
+      },
+      {
+        "id": "v1",
+        "x": 180,
+        "y": 250,
+        "angle": 60
+      },
+      {
+        "id": "v2",
+        "x": 220,
+        "y": 250,
+        "angle": 120
+      },
+      {
+        "id": "gt1",
+        "x": 400,
+        "y": 222,
+        "angle": 45
+      },
+      {
+        "id": "gt2",
+        "x": 400,
+        "y": 278,
+        "angle": 135
+      },
+      {
+        "id": "lt1",
+        "x": 400,
+        "y": 222,
+        "angle": 135
+      },
+      {
+        "id": "lt2",
+        "x": 400,
+        "y": 278,
+        "angle": 45
+      },
+      {
+        "id": "before",
+        "x": 535,
+        "y": 250,
+        "angle": 90
+      },
+      {
+        "id": "after",
+        "x": 665,
+        "y": 250,
+        "angle": 90
+      },
+      {
+        "id": "a",
+        "x": 600,
+        "y": 250,
+        "angle": 60
+      },
+      {
+        "id": "b",
+        "x": 600,
+        "y": 250,
+        "angle": 120
+      },
+      {
+        "id": "dash",
+        "x": 600,
+        "y": 330,
+        "angle": 0
+      }
+    ],
+    "start": [
+      "i",
+      "v1",
+      "v2",
+      "gt1",
+      "gt2",
+      "before",
+      "a",
+      "b"
+    ],
+    "solutions": [
+      [
+        "j",
+        "v1",
+        "v2",
+        "lt1",
+        "lt2",
+        "before",
+        "a",
+        "b"
+      ]
+    ]
+  },
+  {
+    "id": "B-L01",
+    "category": "logic",
+    "title": "Včelia bunka",
+    "instruction": "Jedným ťahom vytvor pravidelný šesťuholník bez vnútornej priečky.",
+    "hint": "Doplň chýbajúcu stranu rovnobežnú so spodnou.",
+    "moves": 1,
+    "slots": [
+      {
+        "id": "top",
+        "x": 400,
+        "y": 181,
+        "angle": 0
+      },
+      {
+        "id": "bottom",
+        "x": 400,
+        "y": 319,
+        "angle": 0
+      },
+      {
+        "id": "nw",
+        "x": 340,
+        "y": 215.5,
+        "angle": 120
+      },
+      {
+        "id": "ne",
+        "x": 460,
+        "y": 215.5,
+        "angle": 60
+      },
+      {
+        "id": "sw",
+        "x": 340,
+        "y": 284.5,
+        "angle": 60
+      },
+      {
+        "id": "se",
+        "x": 460,
+        "y": 284.5,
+        "angle": 120
+      },
+      {
+        "id": "inside",
+        "x": 400,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "side",
+        "x": 320,
+        "y": 250,
+        "angle": 90
+      }
+    ],
+    "start": [
+      "nw",
+      "ne",
+      "sw",
+      "se",
+      "inside",
+      "bottom"
+    ],
+    "solutions": [
+      [
+        "nw",
+        "ne",
+        "sw",
+        "se",
+        "top",
+        "bottom"
+      ]
+    ]
+  },
+  {
+    "id": "B-L02",
+    "category": "logic",
+    "title": "Protismer",
+    "instruction": "Otoč šípku doľava dvoma ťahmi. Tri vodorovné zápalky nechaj na mieste.",
+    "hint": "Obe ramená sa musia stretnúť na ľavom konci.",
+    "moves": 2,
+    "slots": [
+      {
+        "id": "a",
+        "x": 320,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "b",
+        "x": 400,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "c",
+        "x": 480,
+        "y": 250,
+        "angle": 0
+      },
+      {
+        "id": "ru",
+        "x": 492,
+        "y": 222,
+        "angle": 45
+      },
+      {
+        "id": "rd",
+        "x": 492,
+        "y": 278,
+        "angle": 135
+      },
+      {
+        "id": "lu",
+        "x": 308,
+        "y": 222,
+        "angle": 135
+      },
+      {
+        "id": "ld",
+        "x": 308,
+        "y": 278,
+        "angle": 45
+      },
+      {
+        "id": "up",
+        "x": 400,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "down",
+        "x": 400,
+        "y": 290,
+        "angle": 90
+      }
+    ],
+    "start": [
+      "a",
+      "b",
+      "c",
+      "ru",
+      "rd"
+    ],
+    "solutions": [
+      [
+        "a",
+        "b",
+        "c",
+        "lu",
+        "ld"
+      ]
+    ]
+  },
+  {
+    "id": "B-L03",
+    "category": "logic",
+    "title": "Zrkadlový strom",
+    "instruction": "Presuň tri zápalky napravo od zvislého kmeňa. Vytvor zrkadlový obraz ľavej strany podľa osi kmeňa.",
+    "hint": "Pravá vetva stúpa od stredu nahor. Skontroluj aj oba konce.",
+    "moves": 3,
+    "slots": [
+      {
+        "id": "t",
+        "x": 400,
+        "y": 210,
+        "angle": 90
+      },
+      {
+        "id": "u",
+        "x": 400,
+        "y": 290,
+        "angle": 90
+      },
+      {
+        "id": "a",
+        "x": 372,
+        "y": 222,
+        "angle": 45
+      },
+      {
+        "id": "b",
+        "x": 304,
+        "y": 194,
+        "angle": 0
+      },
+      {
+        "id": "c",
+        "x": 344,
+        "y": 154,
+        "angle": 90
+      },
+      {
+        "id": "d",
+        "x": 428,
+        "y": 222,
+        "angle": 135
+      },
+      {
+        "id": "e",
+        "x": 496,
+        "y": 194,
+        "angle": 0
+      },
+      {
+        "id": "f",
+        "x": 456,
+        "y": 154,
+        "angle": 90
+      },
+      {
+        "id": "g",
+        "x": 428,
+        "y": 278,
+        "angle": 45
+      },
+      {
+        "id": "h",
+        "x": 496,
+        "y": 306,
+        "angle": 0
+      },
+      {
+        "id": "i",
+        "x": 536,
+        "y": 266,
+        "angle": 90
+      },
+      {
+        "id": "j",
+        "x": 456,
+        "y": 234,
+        "angle": 90
+      },
+      {
+        "id": "k",
+        "x": 484,
+        "y": 166,
+        "angle": 135
+      }
+    ],
+    "start": [
+      "t",
+      "u",
+      "a",
+      "b",
+      "c",
+      "g",
+      "h",
+      "i"
+    ],
+    "solutions": [
+      [
+        "t",
+        "u",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    ]
+  }
+]

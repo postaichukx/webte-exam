@@ -1,0 +1,118 @@
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  padding: 0 4%;
+  max-width: 1280px;
+  background: #fffaf1;
+  color: #35251e;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+h1, h2 { margin: 0; font: bold 2.4rem/1.08 Georgia, serif; letter-spacing: -.035em }
+h1, header, .bar, nav, .label, .progress, #dots { display: flex; align-items: center; gap: .75rem }
+header { padding: 1.4rem 0; border-bottom: 1px solid #d9cdbb }
+header span { color: #745f50; font-size: .94rem }
+a { color: #87321f; font-weight: 650; text-underline-offset: .25em }
+header a { padding: .65rem }
+#sensors { margin-left: auto; background-color: transparent }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  border: 1px solid #d6c6b4;
+  border-radius: 12px;
+  font: 650 1rem/1.3 system-ui, sans-serif;
+  color: inherit;
+  background: #fffdf8;
+  min-height: 46px;
+  padding: .7rem 1rem;
+  cursor: pointer;
+}
+[hidden], #result:empty { display: none }
+button:hover:enabled, #sensors:hover { border-color: #963520; background-color: #fff0dc }
+:focus-visible { outline: 3px solid #116b61; outline-offset: 3px }
+button:disabled { opacity: .7; cursor: default }
+button svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.bar, .label { justify-content: space-between }
+.bar { padding: 1.6rem 0 }
+nav { gap: .45rem }
+nav button { background: transparent; border-color: transparent }
+nav b { font: bold 1.2rem Georgia, serif; color: #a43822 }
+nav button[aria-pressed=true], nav button[aria-pressed=true]:hover, #sensors[aria-pressed=true] {
+  background: #392921;
+  border-color: #392921;
+  color: #fffaf1;
+}
+nav button[aria-pressed=true] b { color: #ffd28b }
+.progress, .label { font-size: .92rem; font-weight: 650 }
+#dots { gap: 5px; max-width: 10rem; flex-wrap: wrap }
+#dots i { width: .9rem; height: .42rem; background: #e6d9c8; border-radius: 4px }
+#dots .filled { background: #ae3721 }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(305px, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 4%;
+}
+#board-root { grid-column: 1; grid-row: 1 / 3 }
+.task, .actions { grid-column: 2 }
+.task h2 { font-size: clamp(1.9rem, 3vw, 2.4rem) }
+.label { color: #97331e; margin: .4rem 0 1.1rem; letter-spacing: .05em }
+#moves { color: #584538; letter-spacing: normal }
+#instruction { font-size: 1.1rem; margin: .85rem 0 1.5rem }
+.actions { display: flex; flex-direction: column; gap: .62rem }
+.actions button { justify-content: flex-start }
+.actions svg { color: #9e381e }
+#next { background: #ac341e; color: white; border-color: transparent; justify-content: space-between; margin-top: .5rem; min-height: 54px }
+#next span { font-size: 1.5rem; line-height: 1 }
+#next:hover { background: #862615 }
+#hint, #result, #notice:not(:empty), #warning:not(:empty) {
+  padding: .8rem 1rem;
+  background: #ffebc1;
+  border-radius: 12px;
+  margin: 0;
+}
+#result { font-weight: 700; margin: 0 0 1rem }
+#result.won { background: #d7eddd; color: #144735 }
+#result.failed { background: #ffe0d3; color: #882713 }
+#rules { border-top: 1px solid #d9cdbb; padding: 2rem 0 4rem; margin-top: 2rem }
+#rules h2 { font-size: 1.8rem }
+#rules p, ol { max-width: 76ch }
+ol { padding-left: 1.3rem }
+li { margin-bottom: .85rem }
+#current { color: #8b341e; font-weight: 600 }
+@media (max-width: 880px) {
+  header span { display: none }
+  .bar { flex-wrap: wrap; padding: .8rem 0; gap: .45rem }
+  .layout { display: flex; flex-direction: column }
+  .label { margin: 0 0 .45rem }
+  .task h2 { font-size: 1.85rem }
+  #instruction { font-size: 1rem; margin: .5rem 0 1rem }
+  .actions { display: grid; grid-template-columns: 1fr 1fr }
+  #hint, #next, #solution { grid-column: 1 / -1 }
+  #reset { grid-area: 1 / 2 }
+  #help { grid-area: 1 / 1 }
+  #next { margin-top: 0 }
+}
+@media (max-width: 620px) {
+  header { gap: .4rem; padding: .8rem 0; flex-wrap: wrap }
+  header a, header button, nav button { font-size: .87rem; padding: .45rem }
+  h1 { font-size: 1.65rem; gap: .35rem }
+  h1 img { width: 32px; height: 32px }
+  nav { width: 100%; gap: .2rem }
+  nav button { flex: auto; gap: .3rem; padding: .35rem .15rem }
+  nav b { font-size: 1rem }
+  .progress { justify-content: space-between; width: 100% }
+  .actions button { padding: .65rem; justify-content: center }
+}
+@media (max-width: 370px) {
+  nav b, #sensors svg { display: none }
+  .actions button { font-size: .9rem }
+}
+@media print {
+  header, main, #notice, #warning, #rules a { display: none }
+  body { color: black; background: white; padding: 0; font: 12pt/1.4 Georgia, serif }
+  #rules { border: none; padding: 0; margin: 0 }
+  #current { color: black }
+  li { break-inside: avoid }
+}
