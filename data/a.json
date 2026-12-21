@@ -1,0 +1,39 @@
+[
+  {
+    "id": "A-N01",
+    "category": "numeric",
+    "title": "Chýbajúce plus",
+    "instruction": "Presuň jednu zápalku tak, aby vzniklo správne sčítanie. Použi číslice ako na digitálnych hodinách.",
+    "hint": "Zober hornú zápalku zo sedmičky a otoč ju.",
+    "moves": 1,
+    "slots": [
+      {"id": "la", "x": 100, "y": 170, "angle": 0},
+      {"id": "lb", "x": 140, "y": 210, "angle": 90},
+      {"id": "lc", "x": 140, "y": 290, "angle": 90},
+      {"id": "ld", "x": 100, "y": 330, "angle": 0},
+      {"id": "le", "x": 60, "y": 290, "angle": 90},
+      {"id": "lf", "x": 60, "y": 210, "angle": 90},
+      {"id": "lg", "x": 100, "y": 250, "angle": 0},
+      {"id": "op", "x": 250, "y": 250, "angle": 0},
+      {"id": "cross", "x": 250, "y": 250, "angle": 90},
+      {"id": "top", "x": 550, "y": 234, "angle": 0},
+      {"id": "bottom", "x": 550, "y": 266, "angle": 0},
+      {"id": "ma", "x": 400, "y": 170, "angle": 0},
+      {"id": "mb", "x": 440, "y": 210, "angle": 90},
+      {"id": "mc", "x": 440, "y": 290, "angle": 90},
+      {"id": "md", "x": 400, "y": 330, "angle": 0},
+      {"id": "me", "x": 360, "y": 290, "angle": 90},
+      {"id": "mf", "x": 360, "y": 210, "angle": 90},
+      {"id": "mg", "x": 400, "y": 250, "angle": 0},
+      {"id": "ra", "x": 700, "y": 170, "angle": 0},
+      {"id": "rb", "x": 740, "y": 210, "angle": 90},
+      {"id": "rc", "x": 740, "y": 290, "angle": 90},
+      {"id": "rd", "x": 700, "y": 330, "angle": 0},
+      {"id": "re", "x": 660, "y": 290, "angle": 90},
+      {"id": "rf", "x": 660, "y": 210, "angle": 90},
+      {"id": "rg", "x": 700, "y": 250, "angle": 0}
+    ],
+    "start": ["la", "lb", "lc", "op", "top", "bottom", "ma", "mb", "md", "me", "mg", "ra", "rb", "rc", "rd", "rg"],
+    "solutions": [["cross", "lb", "lc", "op", "top", "bottom", "ma", "mb", "md", "me", "mg", "ra", "rb", "rc", "rd", "rg"]]
+  }
+]
