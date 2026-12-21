@@ -1,6 +1,9 @@
 // Voliteľný integračný test. Vyžaduje Playwright, Chrome a Firefox.
 const {chromium, firefox} = require('playwright')
 const assert = require('node:assert/strict')
+const {mkdtemp, rm, stat} = require('node:fs/promises')
+const {tmpdir} = require('node:os')
+const {join} = require('node:path')
 const url = process.argv[2] || 'http://localhost:8000/'
 const direction = a => (a % 180 + 180) % 180
 
@@ -25,6 +28,29 @@ async function drag(page, p, source, target) {
   await page.mouse.down()
   await page.mouse.move(x(to.x),y(to.y),{steps:4})
   await page.mouse.up()
+}
+
+async function checkRecording(page) {
+  const id = await page.innerText('#code')
+  await page.click('.record')
+  await page.click('[data-category=numeric]')
+  await page.locator('.recording time').filter({hasText:'0:01'}).waitFor()
+  await page.click('.stop')
+  await page.click('#next')
+  const link = page.locator('.recording a')
+  await link.waitFor()
+  assert((await link.innerText()).includes(id))
+  const [file] = await Promise.all([page.waitForEvent('download'), link.click()])
+  assert((await stat(await file.path())).size > 0)
+  assert(file.suggestedFilename().startsWith('iskra-' + id + '.'))
+  assert(await link.evaluate(async a => {
+    const video = document.createElement('video')
+    video.src = a.href
+    video.muted = true
+    await video.play()
+    video.pause()
+    return video.videoWidth > 0 && video.videoHeight > 0
+  }))
 }
 
 async function check(browser) {
@@ -68,11 +94,15 @@ async function check(browser) {
           }
         }
         assert(await page.isVisible('#result.won'),id + ' ' + await page.innerText('#moves'))
+        assert.equal(await page.innerText('#moves'), 'Ťahy ' + p.moves + ' / ' + p.moves)
+        assert.match(await page.innerText('#board-root .tools:first-of-type'), /uzamknuté/)
       }
       console.log(browser.browserType().name(), id, p.solutions.length)
       await page.click('#next')
     }
   }
+  await page.click('[data-category=numeric]')
+  await checkRecording(page)
   for (const width of [320,390,768,1280]) {
     await page.setViewportSize({width,height:840})
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -90,8 +120,67 @@ async function check(browser) {
   console.log(browser.version(), seen.size, 'úloh, tlač, šírky a offline OK')
 }
 
+// Dočasný profil zdieľajú dva oddelené procesy prehliadača.
+// Fixujeme iba poradie, aby tretia úloha vždy vyžadovala dva ťahy.
+async function restart(engine, options) {
+  const profile = await mkdtemp(join(tmpdir(), 'iskra-test-'))
+  let context
+  async function launch() {
+    context = await engine.launchPersistentContext(profile, {...options, viewport:{width:1280,height:940}})
+    const page = await context.newPage()
+    page.setDefaultTimeout(8000)
+    await page.goto(url)
+    await page.waitForSelector('canvas')
+    return page
+  }
+  try {
+    let page = await launch()
+    const puzzles = require('../../data/b.json').concat(require('../../data/a.json'))
+    const order = ['B-N01','A-N01','B-N03','A-N02','A-N03','B-N02']
+    await page.evaluate(queue => {
+      localStorage.setItem('iskra.v1.numeric', JSON.stringify({done:[],queue}))
+    }, order)
+    await page.reload()
+    const play = async (id, from, to) => {
+      await page.waitForSelector('canvas')
+      assert.equal(await page.innerText('#code'), id)
+      await drag(page,puzzles.find(p => p.id === id),from,to)
+    }
+    await play('B-N01','lc','le')
+    assert(await page.isVisible('#result.won'))
+    await page.click('#next')
+    await play('A-N01','la','cross')
+    assert(await page.isVisible('#result.won'))
+    await page.click('#next')
+    await play('B-N03','lb','lg')
+    await page.click('[data-category=logic]')
+    await page.click('[data-category=numeric]')
+    assert.equal(await page.innerText('#moves'),'Ťahy 1 / 2')
+    await context.close()
+    page = await launch()
+    assert.equal(await page.innerText('#counter'),'Úloha 3 z 6')
+    assert.equal(await page.innerText('#moves'),'Ťahy 1 / 2')
+    await page.click('#solution')
+    await page.click('#solution')
+    await play('B-N03','re','rg')
+    assert(await page.isVisible('#result.won'))
+    for (const id of order.slice(3)) {
+      await page.click('#next')
+      assert.equal(await page.innerText('#code'), id)
+    }
+    await page.click('#next')
+    assert.equal(await page.innerText('#counter'),'Úloha 1 z 6')
+    console.log(engine.name(), 'obnovenie po zatvorení a celý cyklus OK')
+  } finally {
+    await context?.close()
+    await rm(profile,{recursive:true,force:true})
+  }
+}
+
 async function run(engine) {
-  const browser = await engine.launch(engine === chromium ? {channel:'chrome'} : {})
+  const options = engine === chromium ? {channel:'chrome'} : {}
+  await restart(engine, options)
+  const browser = await engine.launch(options)
   try { await check(browser) } finally { await browser.close() }
 }
 Promise.all([run(chromium),run(firefox)]).catch(e => { console.error(e); process.exitCode = 1 })
