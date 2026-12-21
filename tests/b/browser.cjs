@@ -7,6 +7,15 @@ const {join} = require('node:path')
 const url = process.argv[2] || 'http://localhost:8000/'
 const direction = a => (a % 180 + 180) % 180
 
+async function loadPuzzles(page) {
+  const files = await Promise.all(['a','b'].map(async name => {
+    const response = await page.request.get(url + 'data/' + name + '.json')
+    assert(response.ok())
+    return response.json()
+  }))
+  return files.flat()
+}
+
 async function drag(page, p, source, target) {
   const slot = id => p.slots.find(s => s.id === id)
   const from = slot(source), to = slot(target)
@@ -24,9 +33,13 @@ async function drag(page, p, source, target) {
     index = (index + 1) % angles.length
   }
   if (from.x === to.x && from.y === to.y) return page.click('.confirm')
-  await page.mouse.move(x(from.x),y(from.y))
+  // Po otočení uchop rameno mimo priesečníka, rovnako ako pri ručnom hraní.
+  const rotated = to.angle * Math.PI / 180
+  const dx = 19 * Math.cos(rotated)
+  const dy = 19 * Math.sin(rotated)
+  await page.mouse.move(x(from.x + dx), y(from.y + dy))
   await page.mouse.down()
-  await page.mouse.move(x(to.x),y(to.y),{steps:4})
+  await page.mouse.move(x(to.x + dx),y(to.y + dy),{steps:4})
   await page.mouse.up()
 }
 
@@ -61,8 +74,7 @@ async function check(browser) {
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
   await page.goto(url)
   await page.waitForSelector('canvas')
-  const puzzles = (await Promise.all(['a','b'].map(async name =>
-    (await page.request.get(url+'data/'+name+'.json')).json()))).flat()
+  const puzzles = await loadPuzzles(page)
   const seen = new Set()
   for (const key of ['numeric','roman','logic']) {
     await page.click('[data-category='+key+']')
@@ -86,7 +98,10 @@ async function check(browser) {
           assert(await page.isVisible('#result.preview'))
           await page.click('#solution')
           assert.equal(await page.innerText('#result'),'')
-          await drag(page,p,from,targets.shift())
+          const target = targets.shift()
+          await drag(page,p,from,target)
+          assert.equal(await page.innerText('#moves'), 'Ťahy ' + (p.moves-targets.length) + ' / ' + p.moves,
+            id + ' ' + from + ' → ' + target)
           if (targets.length && id === 'B-N03') {
             await page.reload()
             await page.waitForSelector('canvas')
@@ -135,7 +150,7 @@ async function restart(engine, options) {
   }
   try {
     let page = await launch()
-    const puzzles = require('../../data/b.json').concat(require('../../data/a.json'))
+    const puzzles = await loadPuzzles(page)
     const order = ['B-N01','A-N01','B-N03','A-N02','A-N03','B-N02']
     await page.evaluate(queue => {
       localStorage.setItem('iskra.v1.numeric', JSON.stringify({done:[],queue}))
