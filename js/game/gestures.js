@@ -14,12 +14,17 @@ export function detector(show, reset) {
     },
     shake(strength, time) {
       if (!Number.isFinite(strength) || time < blockedUntil) return
-      if (strength > 14 && start === undefined) {
-        if (quietSince === undefined || time - quietSince < 90) return
-        start = time
-        quietSince = undefined
+      if (strength > 4) {
+        // Príliš krátky pokles medzi špičkami nie je prestávka.
+        if (quietSince === undefined) return
+        if (time - quietSince < 90) {
+          quietSince = undefined
+        } else if (strength > 14) {
+          start = time
+          quietSince = undefined
+        }
+        return
       }
-      if (strength > 4) return
       quietSince ??= time
       if (start === undefined) return
       const gap = start - previous

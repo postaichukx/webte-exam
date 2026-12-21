@@ -105,3 +105,11 @@ test('zamietnutie povolenia', async () => {
   try { await assert.rejects(enableGestures(), /zamietnutý/) }
   finally { delete globalThis.window }
 })
+test('krátky pokles uprostred jedného dlhšieho otrasu nestačí na reset', () => {
+  let resets = 0
+  const input = detector(() => {}, () => resets++)
+  for (const [t, a] of [[0,0],[100,19],[235,1],[245,19],[290,18],[370,21],[380,19],[410,0]]) {
+    input.shake(a,t)
+  }
+  assert.equal(resets,0)
+})
